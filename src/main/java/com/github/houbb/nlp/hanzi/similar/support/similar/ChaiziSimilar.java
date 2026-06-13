@@ -83,7 +83,7 @@ public class ChaiziSimilar implements IHanziSimilar {
         Map<String, Integer> map = similarContext.bihuashuData().dataMap();
 
         Integer number = map.get(text);
-        if(number == null) {
+        if(number == null || number <= 0) {
             return 1;
         }
 

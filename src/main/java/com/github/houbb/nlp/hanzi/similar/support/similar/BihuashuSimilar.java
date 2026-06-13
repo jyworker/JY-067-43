@@ -15,8 +15,8 @@ public class BihuashuSimilar implements IHanziSimilar {
     public double similar(IHanziSimilarContext similarContext, String charOne, String charTwo) {
         Integer numberOne = similarContext.bihuashuData().dataMap().get(charOne);
         Integer numberTwo = similarContext.bihuashuData().dataMap().get(charTwo);
-        if(numberOne != null && numberTwo != null) {
-            // 笔画差的越多，则差异越大
+        if(numberOne != null && numberTwo != null
+                && numberOne > 0 && numberTwo > 0) {
             double weight = 1 - Math.abs((numberOne - numberTwo)*1.0 / Math.max(numberOne, numberTwo));
 
             return weight * similarContext.bihuashuRate();
